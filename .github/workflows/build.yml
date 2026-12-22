@@ -3,8 +3,6 @@ name: Build
 
 "on":
   pull_request:
-    types:
-      - labeled
   push:
     branches:
       - main
@@ -62,6 +60,7 @@ jobs:
     name: Build wheels for ${{ matrix.os }}
     runs-on: ${{ matrix.runs-on }}
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: ubuntu-latest
